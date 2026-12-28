@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VentureMate AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#ff4f8b;--c2:#7a4dff;--c3:#00b8f0;--c4:#ffb703;--c5:#12cf9a;--bg:#fff8f1;--ink:#2a2347;--mute:#6f6a8d;--card:#ffffff;--line:#eee7f7;
+--grad:linear-gradient(135deg,var(--c1),var(--c2));--grad2:linear-gradient(135deg,var(--c3),var(--c5));--grad3:linear-gradient(135deg,var(--c4),var(--c1));
+--shadow:0 10px 30px rgba(122,77,255,.13);--r:22px;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+[data-theme=ocean]{--c1:#00a6ff;--c2:#3a5bff;--c3:#00d4c8;--c4:#ffd23f;--c5:#2bd97c;--bg:#f1fbff;--ink:#12305a;--mute:#5a7aa0;--line:#dff0fa;--shadow:0 10px 30px rgba(0,120,220,.15)}
+[data-theme=candy]{--c1:#ff3d9a;--c2:#ff8a00;--c3:#9b5cff;--c4:#ffe14d;--c5:#25d8b0;--bg:#fff3fa;--ink:#4a1d49;--mute:#8d5f88;--line:#fbe0f0;--shadow:0 10px 30px rgba(255,61,154,.16)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;line-height:1.55}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.45;animation:drift 18s ease-in-out infinite alternate}
+body::before{width:420px;height:420px;background:var(--c3);top:-120px;right:-80px}
+body::after{width:380px;height:380px;background:var(--c1);bottom:-120px;left:-100px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.15)}}
+a{color:var(--c2)}h1,h2,h3{line-height:1.2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand i{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;font-style:normal;box-shadow:0 6px 16px rgba(255,79,139,.4)}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.tabs button,.pill{border:0;background:transparent;font:600 .88rem inherit;font-family:inherit;color:var(--mute);padding:9px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+nav.tabs button:hover{background:var(--line);color:var(--ink)}
+nav.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(122,77,255,.35)}
+.tools{display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:6px}.dots span{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);transition:.2s}.dots span:hover{transform:scale(1.25)}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--grad3);color:#fff;font-weight:700;display:grid;place-items:center;cursor:pointer;border:0;font-family:inherit}
+.menu{position:absolute;right:18px;top:64px;background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);padding:8px;min-width:200px;display:none}
+.menu.open{display:block;animation:pop .2s}.menu button,.menu a{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;border-radius:10px;font:600 .9rem inherit;font-family:inherit;color:var(--ink);cursor:pointer;text-decoration:none}.menu button:hover,.menu a:hover{background:var(--line)}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+/* layout */
+main{padding:26px 0 90px}section.page{display:none;animation:rise .45s}section.page.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);border:1px solid var(--line);position:relative}
+.card h3{margin-bottom:12px;font-size:1.08rem}.sub{color:var(--mute);font-size:.9rem}
+h2.title{font-size:1.7rem;margin-bottom:4px}.title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:10px;align-items:center;background:var(--grad);color:#fff;border-radius:30px;padding:34px;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(122,77,255,.32)}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.5rem);margin-bottom:10px}.hero p{opacity:.92;margin-bottom:18px}
+.hero .art{min-height:230px;position:relative}.hero .art svg{width:100%;height:100%;max-height:280px;overflow:visible}
+.layer{transition:transform .15s ease-out;will-change:transform}
+.float{animation:float 4s ease-in-out infinite}.float.d2{animation-delay:-1.4s}.float.d3{animation-delay:-2.6s}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.12)}}
+/* buttons / forms */
+.btn{border:0;cursor:pointer;font:700 .92rem inherit;font-family:inherit;padding:11px 20px;border-radius:14px;background:var(--grad);color:#fff;box-shadow:0 8px 18px rgba(122,77,255,.3);transition:.2s;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(122,77,255,.38)}.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.alt{background:var(--grad2);box-shadow:0 8px 18px rgba(0,184,240,.3)}.btn.sun{background:var(--grad3);box-shadow:0 8px 18px rgba(255,79,139,.3)}
+.btn.ghost{background:#fff;color:var(--c2);box-shadow:none;border:2px solid var(--line)}.btn.sm{padding:7px 12px;font-size:.8rem;border-radius:10px}.btn.danger{background:#ff5470}
+label{display:block;font-weight:600;font-size:.82rem;margin:0 0 5px;color:var(--mute)}
+input,select,textarea{width:100%;font:inherit;font-family:inherit;padding:11px 13px;border:2px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);outline:0;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--c2);box-shadow:0 0 0 4px rgba(122,77,255,.14)}
+textarea{resize:vertical;min-height:80px}.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:12px}
+/* kpi */
+.kpi{display:flex;gap:14px;align-items:center;overflow:hidden}.kpi .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;color:#fff;flex:none}
+.kpi b{font-size:1.4rem;display:block}.kpi small{color:var(--mute);font-weight:600}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .2s}.tilt:hover{box-shadow:0 20px 40px rgba(122,77,255,.22)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),transparent 60%);opacity:0;transition:.2s;pointer-events:none}.tilt:hover::after{opacity:1}
+/* ticker */
+.ticker{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:999px;margin:18px 0;box-shadow:var(--shadow)}
+.ticker div{display:flex;gap:34px;white-space:nowrap;padding:11px 20px;animation:scroll 38s linear infinite;width:max-content}.ticker:hover div{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.76rem}
+.up{background:#d9fbef;color:#0a8f68}.down{background:#ffe1e8;color:#d6234f}.stable,.new{background:#fff1cf;color:#a86f00}
+/* movers */
+.mover{overflow:hidden}.mover .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.mover h4{font-size:1rem}
+.mover .big{font-size:1.6rem;font-weight:800}.mover svg{width:100%;height:54px;margin-top:6px}
+.fiction{font-size:.7rem;background:#eee;color:#666;border-radius:6px;padding:1px 6px;margin-left:4px}
+.upd{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--bg);margin-bottom:10px;transition:.2s}.upd:hover{transform:translateX(5px)}
+.upd .em{font-size:1.6rem}.upd b{display:block}
+/* idea result */
+.score{width:92px;height:92px;position:relative;flex:none}.score b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem}
+.pre{white-space:pre-wrap;font-size:.92rem;background:var(--bg);padding:16px;border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th{text-align:left;color:var(--mute);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}td,th{padding:9px 8px;border-bottom:1px solid var(--line)}
+ul.clean{padding-left:18px}ul.clean li{margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:600 .8rem inherit;font-family:inherit;color:var(--c2);cursor:pointer;transition:.2s}.chip:hover{background:var(--c2);color:#fff;transform:translateY(-2px)}
+.empty{text-align:center;color:var(--mute);padding:28px}.empty svg{width:120px;margin-bottom:8px}
+.bar-track{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar-track i{display:block;height:100%;background:var(--grad2);border-radius:99px;transition:width .8s}
+/* chat */
+.chatbox{height:430px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px}
+.msg{max-width:84%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;font-size:.92rem;animation:pop .25s}.msg.me{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:4px}.msg.ai{background:var(--bg);border-bottom-left-radius:4px}
+.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c2);margin:0 2px;animation:pulse .8s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+/* help assistant */
+#helpFab{position:fixed;right:22px;bottom:22px;z-index:90;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;background:var(--grad3);color:#fff;font-size:1.9rem;box-shadow:0 10px 26px rgba(255,79,139,.5);animation:pulse 2.6s infinite}
+#helpFab:hover{animation:none;transform:scale(1.1) rotate(-8deg)}
+#helpHint{position:fixed;right:96px;bottom:36px;z-index:90;background:#fff;padding:9px 14px;border-radius:16px 16px 4px 16px;box-shadow:var(--shadow);font-weight:600;font-size:.85rem;animation:pop .4s;display:none}
+#helpPanel{position:fixed;right:22px;bottom:100px;z-index:95;width:min(380px,calc(100vw - 30px));background:#fff;border-radius:24px;box-shadow:0 22px 60px rgba(42,35,71,.3);overflow:hidden;display:none;border:1px solid var(--line)}
+#helpPanel.open{display:block;animation:pop .25s}#helpPanel header{background:var(--grad);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+#helpPanel .chatbox{height:300px;padding:12px}#helpPanel .foot{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+/* modal & toast */
+.modal{position:fixed;inset:0;background:rgba(42,35,71,.5);display:none;place-items:center;z-index:120;padding:16px}.modal.open{display:grid}.modal .card{width:min(460px,100%);animation:pop .25s}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center}
+#toast div{background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-weight:600;animation:pop .25s;box-shadow:var(--shadow)}#toast .bad{background:#e0264f}#toast .good{background:#0ea678}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.dark .spin,.spin.dk{border-color:var(--line);border-top-color:var(--c2)}
+/* auth page */
+.authwrap{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}.authart{background:var(--grad);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.authart h1{font-size:2.3rem;margin:14px 0}.authart ul{list-style:none;padding:0;margin-top:20px}.authart li{margin:10px 0;display:flex;gap:10px;align-items:center;font-weight:600}.authart li span{background:rgba(255,255,255,.22);border-radius:10px;padding:5px 8px}
+.authform{display:grid;place-items:center;padding:30px}.authform .card{width:min(430px,100%)}.switch{display:flex;background:var(--line);border-radius:14px;padding:4px;margin-bottom:18px}.switch button{flex:1;border:0;background:none;padding:9px;border-radius:11px;font:700 .9rem inherit;font-family:inherit;cursor:pointer;color:var(--mute)}.switch button.on{background:#fff;color:var(--c2);box-shadow:var(--shadow)}
+.err{color:#d6234f;font-weight:600;font-size:.85rem;min-height:20px;margin:8px 0}
+@media(max-width:860px){.hero,.authwrap{grid-template-columns:1fr}.authart{padding:28px;min-height:300px}nav.tabs{order:5;width:100%;overflow:auto;flex-wrap:nowrap}.hero .art{min-height:170px}}
+
+.stepn{font-size:2.4rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:4px}
+.orbit{position:absolute;inset:4% 12%;border:2px dashed rgba(255,255,255,.6);border-radius:50%;animation:spin 24s linear infinite;pointer-events:none}
+.orbit span{position:absolute;background:#fff;color:var(--c2);font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px;white-space:nowrap;animation:spin 24s linear infinite reverse;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+#gstat{white-space:nowrap}@media(max-width:700px){#gstat{display:none}}
+
+@keyframes vmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float-art{animation:vmFloat 3s ease-in-out infinite}
+.card.tilt{transition:transform .25s ease,box-shadow .25s ease}
+.card.tilt:hover{box-shadow:0 18px 40px rgba(122,77,255,.25)}
+</style></head><body>
+
+<!-- ================= LOGIN / CREATE ACCOUNT ================= -->
+<div id="view-login" style="display:none">
+
+<div class="authwrap">
+ <div class="authart"><div class="art" id="art" style="min-height:260px"></div>
+  <div class="brand" style="color:#fff"><i style="background:#fff;color:var(--c2)">🚀</i>VentureMate <b style="-webkit-text-fill-color:#fff">AI</b></div>
+  <h1>Plan your business,<br>smartly. ✨</h1>
+  <p style="opacity:.92">AI business plans, monthly budget tracking and live market trends — made for small ventures in Pakistan.</p>
+  <ul><li><span>💡</span> AI-generated business ideas &amp; launch kits</li><li><span>💰</span> Budget &amp; expense tracking in PKR</li><li><span>📈</span> Market trends with ML forecasts</li></ul></div>
+ <div class="authform"><div class="card tilt">
+  <div class="switch"><button id="tL" class="on">Login</button><button id="tR">Create account</button></div>
+  <h2 id="ttl" style="margin-bottom:4px">Welcome back 👋</h2><p class="sub" id="sub" style="margin-bottom:16px">Log in to open your dashboard.</p>
+  <div id="nameBox" style="display:none;margin-bottom:12px"><label>Full name</label><input id="name" autocomplete="name" placeholder="e.g. Ayesha Khan"></div>
+  <div style="margin-bottom:12px"><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+  <div><label>Password <span id="hint" class="sub"></span></label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+  <div class="err" id="err"></div>
+  <button class="btn" id="go" style="width:100%">Login</button>
+  <p class="sub" style="margin-top:14px;text-align:center">🔒 Passwords are stored hashed, never as plain text.</p>
+ </div></div></div>
+
+
+
+
+</div>
+
+<!-- ================= MAIN APP ================= -->
+<div id="view-app" style="display:none">
+
+<header class="top"><div class="wrap bar">
+ <a class="brand" href="/"><i>🚀</i>VentureMate <b>AI</b></a>
+ <nav class="tabs" id="tabs">
+  <button data-p="dash" class="on">🏠 Dashboard</button><button data-p="plan">💡 Plan</button><button data-p="ideas">📚 My Ideas</button>
+  <button data-p="budget">💰 Budget</button><button data-p="market">📈 Market &amp; ML</button><button data-p="launch">🎁 Launch Kit</button><button data-p="advisor">🤝 Advisor</button></nav>
+ <div class="tools"><span class="tag stable" id="gstat" role="status">Checking Gemini…</span><span id="dots"></span><button class="avatar" id="av" aria-label="Account menu">?</button></div>
+ <div class="menu" id="menu"><div style="padding:8px 12px"><b id="menuName">User</b><div class="sub" style="font-size:.78rem" id="menuEmail"></div></div>
+  <button id="mProfile">👤 Profile &amp; password</button><a href="#" id="adminLink" style="display:none" onclick="showView('admin');return false">🛠️ Admin panel</a><button onclick="logout()">🚪 Log out</button></div>
+</div></header>
+<main class="wrap">
+
+<section class="page on" id="dash">
+ <div class="hero"><div><p style="font-weight:700;letter-spacing:.14em;font-size:.78rem;opacity:.9;margin-bottom:8px">RISK TAKERS ARE MONEY MAKERS</p><h1>Hello, <span id="heroName">friend</span>! 👋<br>Let's grow your venture today.</h1>
+  <p>Track your budget, spot rising markets and generate AI business plans — all in one colorful place.</p>
+  <div class="chips"><button class="btn sun" data-go="plan">✨ New business plan</button><button class="btn ghost" data-go="market">📈 Explore trends</button></div></div>
+  <div class="art" id="heroArt"></div></div>
+
+ <div class="grid g3" id="marketWatch" style="margin:18px 0">
+  <div class="card" style="text-align:center">
+    <div style="font-size:2rem">💵</div>
+    <h3 style="margin:6px 0 2px">Dollar / PKR</h3>
+    <div class="sub" style="font-size:.8rem">USD to PKR - Live</div>
+    <h2 id="usd-rate" style="margin:10px 0 0">Loading...</h2>
+    <div class="sub" id="usd-change"></div>
+  </div>
+  <div class="card" style="text-align:center">
+    <div style="font-size:2rem">📈</div>
+    <h3 style="margin:6px 0 2px">KSE-100</h3>
+    <div class="sub" style="font-size:.8rem">Pakistan Stock Market</div>
+    <h2 id="kse-rate" style="margin:10px 0 0">Loading...</h2>
+ <div class="sub" id="kse-source">Auto · PSX</div>
+ <div class="sub" id="kse-change"></div>
+  </div>
+  <div class="card" style="text-align:left; padding:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h3 style="margin:0; font-size:15px;">🚚 Average Delivery Charges Across Pakistan</h3> 
+      <span style="background:#e8f5e9; color:#2e7d32; font-size:10px; padding:3px 8px; border-radius:20px;">● LIVE</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-top:12px; background:#f8f9fa; padding:8px 10px; border-radius:10px;"><span style="font-size:13px;">📦 TCS • 1kg</span><b id="d-tcs">Rs. 300</b></div>
+    <div style="display:flex; justify-content:space-between; margin-top:6px; padding:8px 10px;"><span style="font-size:13px;">🐆 Leopards • 1kg</span><b id="d-leo">Rs. 230</b></div>
+    <div style="display:flex; justify-content:space-between; margin-top:6px; background:#f8f9fa; padding:8px 10px; border-radius:10px;"><span style="font-size:13px;">✈️ PostEx • 1kg</span><b id="d-postex">Rs. 220</b></div>
+    <p style="text-align:center; font-size:10.5px; color:#999; margin:10px 0 0 0; font-style:italic;">* Average Rates - Across Pakistan - 1kg</p>
+  </div>
+ </div>
+
+ <div class="ticker" id="ticker" hidden><div id="tickerIn"></div></div>
+ <div class="grid g4" id="kpis" style="margin:18px 0"></div>
+ <div class="head"><div><h2 class="title">🔥 Market <span>trend updates</span></h2><div class="sub" id="trendSub">Movers from the market observations in the app.</div></div><button class="btn alt sm" data-go="market">Add observation →</button></div>
+ <div class="grid g3" id="movers"></div>
+ <div class="grid g2" style="margin-top:18px">
+  <div class="card"><h3>🔄 Auto market updates</h3><div class="sub" style="margin-bottom:10px">Automatically refreshed from Dawn Business and Profit headlines. Tap a headline to read the source.</div><div id="updates"></div></div>
+  <div class="card"><h3>🍩 This month's spending</h3><div id="dDonut"></div><div style="margin-top:14px"><div class="sub" id="bLbl"></div><div class="bar-track"><i id="bBar" style="width:0"></i></div></div></div>
+ </div>
+ <div class="grid g3" style="margin-top:18px" id="feat"></div>
+ <div class="head" style="margin-top:34px"><div><h2 class="title">From “what if?” to your <span>first step</span></h2><div class="sub">Start small, learn from real customers and grow with a plan.</div></div></div>
+ <div class="grid g3">
+  <div class="card tilt"><div class="stepn">01</div><h3>Tell us what you have</h3><div class="sub">Share your skills, budget, city, time and reusable tools or supplies.</div></div>
+  <div class="card tilt"><div class="stepn">02</div><h3>Get your personalized plan</h3><div class="sub">Gemini creates a plan with costs, risks and a first-month roadmap.</div></div>
+  <div class="card tilt"><div class="stepn">03</div><h3>Track and adjust</h3><div class="sub">Compare planned and actual costs, log market signals and watch the forecast.</div></div></div>
+</section>
+
+<section class="page" id="plan">
+ <div class="head"><div><h2 class="title">💡 AI <span>Business Plan</span> Generator</h2><div class="sub">Tell Gemini about yourself — get a full plan in English.</div></div></div>
+ <div class="card"><div class="row">
+  <div><label>Starting budget (PKR)</label><input id="gBudget" type="number" value="50000" min="1000"></div>
+  <div><label>City / area</label><input id="gCity" placeholder="Sialkot"></div>
+  <div><label>Time per day</label><select id="gTime"><option value="1-2 hours">1–2 hours</option><option value="3-4 hours" selected>3–4 hours</option><option value="5-6 hours">5–6 hours</option><option value="Full-time">Full-time</option></select></div></div>
+  <div class="row"><div><label>Your skills</label><input id="gSkills" placeholder="stitching, design, cooking…"></div>
+  <div><label>Interests</label><input id="gInt" placeholder="fashion, tech, food…"></div>
+  <div><label>Target customers</label><input id="gMarket" value="Customers in Pakistan"></div></div>
+  <label>Tools / materials you already own</label><textarea id="gRes" placeholder="sewing machine, laptop, phone…"></textarea>
+  <div style="margin-top:14px"><button class="btn" id="gGo">✨ Generate plan</button></div></div>
+ <div id="planOut" style="margin-top:18px"></div>
+</section>
+
+<section class="page" id="ideas"><div class="head"><div><h2 class="title">📚 My saved <span>ideas</span></h2><div class="sub">Only you can see these.</div></div></div><div class="grid g2" id="ideaList"></div><div id="ideaView" style="margin-top:18px"></div></section>
+
+<section class="page" id="budget">
+ <div class="head"><div><h2 class="title">💰 Monthly <span>budget</span></h2><div class="sub">Income, expenses and planned startup costs. Each business has its own separate budget, identified by its name.</div></div>
+  <div class="card" style="margin-bottom:14px; padding:14px;">
+    <label style="font-size:13px;"><b>🏢 Select Business</b></label>
+    <select id="business-select" style="width:100%; padding:10px; border-radius:10px; margin-top:6px;">
+      <option value="0">All / Personal</option>
+    </select>
+    <div style="display:flex; gap:8px; margin-top:8px;">
+      <input id="new-business-name" placeholder="New business name... e.g. Boutique" style="flex:1; padding:10px; border-radius:10px; border:1px solid var(--line);">
+      <button onclick="addBusiness()" class="btn" style="padding:10px 14px;">+ Add Business</button>
+    </div>
+    <div class="sub" style="font-size:11px; margin-top:6px;">Each business will have its own separate budget. Select a business to view / update only that business.</div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:end"><div><label>Month</label><input id="bMonth" type="month"></div></div></div>
+ <div class="grid g4" id="bKpis"></div>
+ <div class="grid g2" style="margin-top:18px">
+  <div class="card"><h3>➕ Add entry</h3><div class="row"><div><label>Type</label><select id="eType"><option value="expense">Expense</option><option value="income">Income</option><option value="planned">Planned cost</option></select></div>
+   <div><label>Category</label><select id="eCat"><option>Inventory</option><option>Marketing</option><option>Delivery</option><option>Equipment</option><option>Rent &amp; utilities</option><option>Sales</option><option>Services</option><option>Other</option></select></div></div>
+   <div class="row"><div><label>Amount (PKR)</label><input id="eAmt" type="number" min="1"></div><div><label>Date</label><input id="eDate" type="date"></div></div>
+   <label>Note</label><input id="eNote" maxlength="300"><div style="margin-top:12px"><button class="btn" id="eGo">Add</button></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><label>Monthly budget target (PKR)</label><div style="display:flex;gap:8px"><input id="tAmt" type="number" min="0"><button class="btn alt" id="tGo">Save</button></div></div>
+  <div class="card"><h3>🍩 Where the money goes</h3><div id="bDonut"></div><div style="margin-top:14px"><button class="btn sun" id="bAi">🤖 AI budget review</button></div><div class="pre" id="bInsight" style="display:none;margin-top:12px"></div></div></div>
+ <div class="card" style="margin-top:18px"><h3>🧾 Entries</h3><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th><th></th></tr></thead><tbody id="eBody"></tbody></table></div></div>
+</section>
+
+<section class="page" id="market">
+ <div class="head"><div><h2 class="title">📈 Market <span>&amp; ML forecast</span></h2><div class="sub">Log what you see in the market; a linear-regression model projects next month (needs 3+ months).</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt sm" id="mDemo">Load fictional demo data</button></div></div>
+ <div class="grid g2"><div class="card"><h3>📝 Add observation</h3>
+  <div class="row"><div><label>Business segment</label><input id="oSeg" list="segList" placeholder="Home bakery, Nail art…"><datalist id="segList"></datalist></div><div><label>Date</label><input id="oDate" type="date"></div></div>
+  <div class="row"><div><label>Price seen (PKR, optional)</label><input id="oPrice" type="number" min="0"></div><div><label>Demand signal (1 low – 5 high)</label><select id="oDem"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div></div>
+  <label>What did you observe?</label><textarea id="oObs" maxlength="400" style="min-height:60px"></textarea><label style="margin-top:10px">Source</label><input id="oSrc" maxlength="200" placeholder="Shop visit, customer chat, Instagram page…">
+  <div style="margin-top:12px"><button class="btn" id="oGo">Save observation</button></div></div>
+  <div class="card"><h3>🔎 Analyze a segment</h3><label>Segment</label><select id="mSeg"></select>
+   <div class="row" style="margin-top:12px"><div><label>City (live search)</label><input id="mCity" value="Pakistan"></div></div>
+   <div class="chips"><button class="btn sun sm" id="mAi">🤖 Gemini market brief</button><button class="btn alt sm" id="mLive">🌐 Search live web</button></div>
+   <div id="mFore" class="grid g2" style="margin-top:14px"></div></div></div>
+ <div class="card" style="margin-top:18px"><h3>📊 Monthly trend</h3><div id="mChart"></div></div>
+ <div class="grid g2" style="margin-top:18px"><div class="card"><h3>🗓️ Monthly averages</h3><div id="mTable"></div></div><div class="card"><h3>🧠 AI insights</h3><div id="mAiOut" class="pre">Choose a segment and run a Gemini brief or live search.</div><div id="mSrcs"></div></div></div>
+ <div class="card" style="margin-top:18px"><h3>🗂️ Observations</h3><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Segment</th><th>Price</th><th>Demand</th><th>Source</th><th></th></tr></thead><tbody id="oBody"></tbody></table></div></div>
+</section>
+
+<section class="page" id="launch"><div class="head"><div><h2 class="title">🎁 Your <span>launch kit</span></h2><div class="sub">Social bio and post, WhatsApp announcement and customer questions for your first offer.</div></div></div>
+ <div class="card"><div class="row"><div><label>Choose an idea</label><select id="lkSel"></select></div></div>
+  <div class="grid g3" style="margin:6px 0 16px"><div class="tilt card" style="background:var(--bg);text-align:center;box-shadow:none"><div style="font-size:2.4rem">📱</div><b>Social bio &amp; post</b></div><div class="tilt card" style="background:var(--bg);text-align:center;box-shadow:none"><div style="font-size:2.4rem">✉️</div><b>WhatsApp announcement</b></div><div class="tilt card" style="background:var(--bg);text-align:center;box-shadow:none"><div style="font-size:2.4rem">❓</div><b>Customer questions</b></div></div>
+  <button class="btn sun" id="lkGo">🎁 Create my launch kit</button></div><div class="grid g3" id="lkOut" style="margin-top:18px"></div></section>
+
+<section class="page" id="advisor"><div class="head"><div><h2 class="title">🤝 Business <span>Advisor</span></h2><div class="sub">Ask anything about starting or running your business.</div></div></div>
+ <div class="card"><div class="chatbox" id="chat"><div class="msg ai">Hello! I am your business advisor. Ask me anything about pricing, marketing, or any business idea. 😊</div></div>
+ <div style="display:flex;gap:8px;margin-top:10px"><input id="chIn" placeholder="Type your question…" maxlength="3000"><button class="btn" id="chGo">Send</button></div></div></section>
+</main>
+
+<!-- PROFILE MODAL - WITH EYE FEATURE 👁️ -->
+<div class="modal" id="profModal"><div class="card"><h3>👤 Your profile</h3><label>Name</label><input id="pName" value=""><div style="height:10px"></div>
+ <label>Current password (only to change it)</label>
+ <div style="position:relative;">
+   <input id="pOld" type="password" style="width:100%; padding-right:42px;">
+   <span onclick="togglePass('pOld', this)" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:18px;">👁️</span>
+ </div>
+ <div style="height:10px"></div>
+ <label>New password (8+ chars)</label>
+ <div style="position:relative;">
+   <input id="pNew" type="password" style="width:100%; padding-right:42px;">
+   <span onclick="togglePass('pNew', this)" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:18px;">👁️</span>
+ </div>
+ <div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="pSave">Save</button><button class="btn ghost" id="pClose">Close</button></div></div></div>
+
+
+
+
+</div>
+
+<!-- ================= ADMIN PANEL ================= -->
+<div id="view-admin" style="display:none">
+
+<header class="top"><div class="wrap bar"><a class="brand" href="#" onclick="showView('admin');return false"><i>🛠️</i>VentureMate <b>Admin</b></a>
+ <nav class="tabs" id="adm-tabs"><button data-p="adm-ov" class="on">📊 Overview</button><button data-p="adm-us">👥 Users</button><button data-p="adm-tr">📣 Trend updates</button><button data-p="adm-mk">🗂️ Market data</button></nav>
+ <div class="tools"><span id="adm-dots"></span><a class="btn ghost sm" href="/">← User panel</a><button class="btn sm" onclick="logout()">Log out</button></div></div></header>
+<main class="wrap">
+<section class="page on" id="adm-ov"><div class="hero" style="background:var(--grad2)"><div><h1>Admin control room 🛠️</h1><p>Manage users, publish market trend updates and moderate shared market data.</p></div><div class="art" id="adm-heroArt"></div></div>
+ <div class="grid g4" id="adm-stats" style="margin:18px 0"></div>
+ <div class="grid g2"><div class="card"><h3>📈 New sign-ups (last 14 days)</h3><div id="adm-signups"></div></div><div class="card"><h3>💡 Ideas by category</h3><div id="adm-cats"></div></div></div></section>
+<section class="page" id="adm-us"><div class="head"><div><h2 class="title">👥 <span>Users</span></h2><div class="sub">Block, promote or delete accounts. Deleting removes that user's ideas and budget data.</div></div></div>
+ <div class="card"><div style="overflow:auto"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Ideas</th><th>Joined</th><th>Last login</th><th>Actions</th></tr></thead><tbody id="adm-uBody"></tbody></table></div></div></section>
+<section class="page" id="adm-tr"><div class="head"><div><h2 class="title">📣 Market <span>trend updates</span></h2><div class="sub">These appear in every user's dashboard ticker and updates feed.</div></div></div>
+ <div class="grid g2"><div class="card"><h3>➕ Publish update</h3><div class="row"><div><label>Emoji</label><input id="adm-tEm" value="📈" maxlength="4"></div><div><label>Direction</label><select id="adm-tDir"><option value="up">▲ Rising</option><option value="down">▼ Cooling</option><option value="stable">● Stable</option></select></div></div>
+  <label>Headline</label><input id="adm-tTitle" maxlength="120" placeholder="Eid gift boxes demand is rising"><div style="height:10px"></div><label>Segment (optional)</label><input id="adm-tSeg" maxlength="80" placeholder="Gift bundles"><div style="height:10px"></div><label>Note</label><textarea id="adm-tNote" maxlength="300"></textarea>
+  <div style="margin-top:12px"><button class="btn" id="adm-tGo">Publish</button></div><p class="sub" style="margin-top:10px">Only post trends you have verified — users will treat these as guidance.</p></div>
+ <div class="card"><h3>📜 Published</h3><div id="adm-tList"></div></div></div></section>
+<section class="page" id="adm-mk"><div class="head"><div><h2 class="title">🗂️ Shared <span>market data</span></h2><div class="sub">Remove spam or incorrect observations (also removes them from forecasts).</div></div></div>
+ <div class="card"><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Segment</th><th>Price</th><th>Demand</th><th>Observation</th><th>Source</th><th></th></tr></thead><tbody id="adm-mBody"></tbody></table></div></div></section>
+</main>
+
+</div>
+
+<script>
+/* VentureMate shared helpers: api, toast, theme, tilt, charts, illustrations, help assistant */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pkr = n => n == null ? '—' : 'PKR ' + Number(n).toLocaleString('en-US');
+
+async function api(url, opts = {}) {
+  const o = { headers: { 'Content-Type': 'application/json' }, ...opts };
+  if (o.body && typeof o.body !== 'string') { o.body = { language: vmLang(), ...o.body }; o.body = JSON.stringify(o.body); }
+  let r, d;
+  try { r = await fetch(url, o); d = await r.json(); } catch { throw new Error('Could not connect to the server.'); }
+  if (r.status === 401 && d.login) { showView('login'); throw new Error(d.error); }
+  if (!d.ok) throw new Error(d.error || 'Something went wrong.');
+  return d;
+}
+function toast(msg, kind = '') {
+  let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.append(t); }
+  const d = document.createElement('div'); d.className = kind; d.textContent = msg; t.append(d); setTimeout(() => d.remove(), 3600);
+}
+async function busy(btn, fn) {
+  const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Please wait…';
+  try { return await fn(); } catch (e) { toast(e.message, 'bad'); } finally { btn.disabled = false; btn.innerHTML = old; }
+}
+
+/* themes */
+const THEMES = { sunrise: ['#ff4f8b', '#7a4dff'], ocean: ['#00a6ff', '#3a5bff'], candy: ['#ff3d9a', '#ff8a00'] };
+function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('vm-theme', t) } catch { } }
+try { setTheme(localStorage.getItem('vm-theme') || 'sunrise') } catch { }
+function themeDots() {
+  return `<div class="dots" title="Change theme">${Object.entries(THEMES).map(([k, [a, b]]) =>
+    `<span onclick="setTheme('${k}')" title="${k}" style="background:linear-gradient(135deg,${a},${b})"></span>`).join('')}</div>`;
+}
+
+/* interactive: tilt cards + parallax layers */
+function enhance(root = document) {
+  $$('.tilt', root).forEach(el => {
+    if (el._t) return; el._t = 1;
+    el.addEventListener('mousemove', e => {
+      const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      el.style.transform = `perspective(700px) rotateX(${(.5 - y) * 8}deg) rotateY(${(x - .5) * 10}deg) translateY(-3px)`;
+      el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
+    });
+    el.addEventListener('mouseleave', () => el.style.transform = '');
+  });
+  $$('.art', root).forEach(art => {
+    if (art._p) return; art._p = 1;
+    const hero = art.closest('.hero,.authart') || art;
+    hero.addEventListener('mousemove', e => {
+      const b = hero.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+      $$('.layer', art).forEach((l, i) => l.style.transform = `translate(${x * (14 + i * 14)}px,${y * (10 + i * 12)}px)`);
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded', () => enhance());
+
+/* inline SVG illustrations (no external images needed) */
+const ART = {
+  rocket: `<svg viewBox="0 0 200 200"><g class="layer"><path d="M100 18 C128 48 136 86 128 122 L72 122 C64 86 72 48 100 18Z" fill="#7a4dff"/><circle cx="100" cy="78" r="17" fill="#fff"/><circle cx="100" cy="78" r="10" fill="#4cc9f0"/><path d="M72 108 L44 142 L74 138Z" fill="#ff4f8b"/><path d="M128 108 L156 142 L126 138Z" fill="#ff4f8b"/><path d="M86 126 Q100 172 114 126 Q100 140 86 126Z" fill="#ffb703"><animate attributeName="d" dur=".6s" repeatCount="indefinite" values="M86 126 Q100 172 114 126 Q100 140 86 126Z;M86 126 Q100 156 114 126 Q100 140 86 126Z;M86 126 Q100 172 114 126 Q100 140 86 126Z"/></path><circle cx="42" cy="52" r="5" fill="#ffd166"/><circle cx="162" cy="42" r="6" fill="#06d6a0"/><circle cx="152" cy="86" r="4" fill="#ff4f8b"/></g></svg>`,
+
+  hero: `<svg viewBox="0 0 400 300"><g class="layer"><circle cx="200" cy="150" r="125" fill="#fff" opacity=".14"/><circle cx="200" cy="150" r="88" fill="#fff" opacity=".14"/></g>
+  <g class="layer"><rect x="55" y="170" width="34" height="80" rx="8" fill="#ffd166"/><rect x="100" y="140" width="34" height="110" rx="8" fill="#06d6a0"/><rect x="145" y="105" width="34" height="145" rx="8" fill="#4cc9f0"/><path d="M50 150 L120 112 L170 128 L260 55" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 52 L262 54 L254 76" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="layer float"><g transform="translate(290,70) rotate(35)"><path d="M0 -62 C26 -42 28 -6 18 26 L-18 26 C-28 -6 -26 -42 0 -62Z" fill="#fff"/><circle cx="0" cy="-20" r="10" fill="#4cc9f0"/><path d="M-18 14 L-38 40 L-14 30Z M18 14 L38 40 L14 30Z" fill="#ffd166"/><path d="M-8 30 Q0 70 8 30Z" fill="#ff9f1c"><animate attributeName="d" dur=".5s" repeatCount="indefinite" values="M-8 30 Q0 70 8 30Z;M-8 30 Q0 50 8 30Z;M-8 30 Q0 70 8 30Z"/></path></g></g>
+  <g class="layer float d2"><circle cx="82" cy="70" r="24" fill="#ffd166"/><text x="82" y="79" text-anchor="middle" font-size="24" font-weight="800" fill="#b8690b">₨</text></g>
+  <g class="layer float d3"><circle cx="330" cy="225" r="19" fill="#ffd166"/><text x="330" y="232" text-anchor="middle" font-size="19" font-weight="800" fill="#b8690b">₨</text></g>
+  <g class="layer float d2"><path d="M335 120l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z" fill="#fff" opacity=".9"/></g></svg>`,
+  bulb: `<svg viewBox="0 0 120 120"><circle cx="60" cy="52" r="34" fill="#ffd166"><animate attributeName="opacity" values="1;.75;1" dur="2s" repeatCount="indefinite"/></circle><rect x="45" y="84" width="30" height="16" rx="5" fill="#8d8aa8"/><path d="M48 106h24" stroke="#8d8aa8" stroke-width="6" stroke-linecap="round"/><path d="M50 56l10 10 10-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+  wallet: `<svg viewBox="0 0 120 120"><rect x="14" y="34" width="92" height="64" rx="14" fill="#7a4dff"/><rect x="14" y="26" width="76" height="20" rx="8" fill="#ff4f8b"/><circle cx="86" cy="66" r="10" fill="#ffd166"/><g class="float"><circle cx="40" cy="20" r="11" fill="#ffd166"/><text x="40" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#b8690b">₨</text></g></svg>`,
+  chart: `<svg viewBox="0 0 120 120"><rect x="14" y="66" width="20" height="40" rx="6" fill="#4cc9f0"/><rect x="42" y="46" width="20" height="60" rx="6" fill="#06d6a0"/><rect x="70" y="26" width="20" height="80" rx="6" fill="#ffb703"/><path d="M14 54 L50 34 L84 18" stroke="#ff4f8b" stroke-width="5" fill="none" stroke-linecap="round"><animate attributeName="stroke-dasharray" values="0 140;140 0" dur="2.4s" repeatCount="indefinite"/></path></svg>`,
+  chat: `<svg viewBox="0 0 120 120"><rect x="12" y="18" width="80" height="54" rx="18" fill="#00b8f0"/><path d="M30 72 L28 98 L54 72Z" fill="#00b8f0"/><circle cx="36" cy="45" r="5" fill="#fff"><animate attributeName="cy" values="45;40;45" dur="1s" repeatCount="indefinite"/></circle><circle cx="52" cy="45" r="5" fill="#fff"><animate attributeName="cy" values="45;40;45" dur="1s" begin=".2s" repeatCount="indefinite"/></circle><circle cx="68" cy="45" r="5" fill="#fff"><animate attributeName="cy" values="45;40;45" dur="1s" begin=".4s" repeatCount="indefinite"/></circle><rect x="62" y="62" width="46" height="34" rx="14" fill="#ff4f8b"/></svg>`,
+  empty: `<svg viewBox="0 0 120 90"><circle cx="60" cy="45" r="34" fill="#efe9ff"/><path d="M42 50 Q60 30 78 50" stroke="#7a4dff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="38" r="4" fill="#7a4dff"/><circle cx="72" cy="38" r="4" fill="#7a4dff"/></svg>`
+};
+const emptyBox = t => `<div class="empty">${ART.empty}<div>${esc(t)}</div></div>`;
+
+/* tiny SVG charts */
+function spark(vals, color = 'var(--c2)') {
+  vals = (vals || []).filter(v => v != null); if (vals.length < 2) return '<svg viewBox="0 0 100 40"></svg>';
+  const mn = Math.min(...vals), mx = Math.max(...vals), r = mx - mn || 1;
+  const pts = vals.map((v, i) => [i / (vals.length - 1) * 100, 34 - (v - mn) / r * 28]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const id = 'g' + Math.random().toString(36).slice(2, 7);
+  return `<svg viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${d} L100 40 L0 40Z" fill="url(#${id})"/><path d="${d}" stroke="${color}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3" fill="${color}"/></svg>`;
+}
+function lineChart(labels, series, h = 240) { // series: [{name,color,data,forecast}]
+  const W = 640, P = { l: 44, r: 14, t: 14, b: 30 };
+  const all = series.flatMap(s => s.data.filter(v => v != null)); if (!all.length) return emptyBox('No data yet');
+  const mn = Math.min(...all), mx = Math.max(...all), pad = (mx - mn || 1) * .15, lo = mn - pad, hi = mx + pad;
+  const x = i => P.l + i / Math.max(labels.length - 1, 1) * (W - P.l - P.r), y = v => h - P.b - (v - lo) / (hi - lo) * (h - P.t - P.b);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, yy = y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#eee7f7"/><text x="${P.l - 6}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#8d8aa8">${v >= 100 ? Math.round(v) : v.toFixed(1)}</text>`; }
+  labels.forEach((l, i) => g += `<text x="${x(i)}" y="${h - 8}" text-anchor="middle" font-size="11" fill="#8d8aa8">${esc(l)}</text>`);
+  series.forEach(s => {
+    const pts = s.data.map((v, i) => v == null ? null : [x(i), y(v)]).filter(Boolean); if (!pts.length) return;
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+    g += `<path d="${d}" stroke="${s.color}" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1s" fill="freeze"/></path>`;
+    s.data.forEach((v, i) => { if (v != null) g += `<circle cx="${x(i)}" cy="${y(v)}" r="${s.forecast && i === s.data.length - 1 ? 6 : 4.5}" fill="${s.forecast && i === s.data.length - 1 ? '#fff' : s.color}" stroke="${s.color}" stroke-width="3"><title>${esc(s.name)}: ${v}</title></circle>`; });
+  });
+  return `<svg viewBox="0 0 ${W} ${h}" style="width:100%;height:auto">${g}</svg><div class="chips" style="margin-top:6px">${series.map(s => `<span class="tag" style="background:${s.color}22;color:${s.color}">● ${esc(s.name)}</span>`).join('')}</div>`;
+}
+function donut(items, size = 170) {
+  const tot = items.reduce((a, b) => a + b.amount, 0); if (!tot) return emptyBox('No expenses yet');
+  const cols = ['#ff4f8b', '#7a4dff', '#00b8f0', '#ffb703', '#12cf9a', '#ff7a45', '#9b5cff', '#2bd97c']; let a0 = -Math.PI / 2, paths = '';
+  const R = 60, r = 38, c = 80;
+  items.slice(0, 8).forEach((it, i) => {
+    const a1 = a0 + it.amount / tot * Math.PI * 2 - .001, big = a1 - a0 > Math.PI ? 1 : 0, P = (R_, a) => `${c + R_ * Math.cos(a)} ${c + R_ * Math.sin(a)}`;
+    paths += `<path d="M${P(R, a0)} A${R} ${R} 0 ${big} 1 ${P(R, a1)} L${P(r, a1)} A${r} ${r} 0 ${big} 0 ${P(r, a0)}Z" fill="${cols[i % 8]}"><title>${esc(it.category)}: ${pkr(it.amount)}</title></path>`; a0 = a1 + .001;
+  });
+  return `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 160 160" width="${size}" height="${size}">${paths}<text x="80" y="78" text-anchor="middle" font-size="9" fill="#8d8aa8">Spent</text><text x="80" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#2a2347">${tot.toLocaleString()}</text></svg>
+  <div style="flex:1;min-width:140px">${items.slice(0, 8).map((it, i) => `<div style="display:flex;gap:8px;align-items:center;font-size:.85rem;margin:4px 0"><i style="width:11px;height:11px;border-radius:4px;background:${cols[i % 8]}"></i><span style="flex:1">${esc(it.category)}</span><b>${it.amount.toLocaleString()}</b></div>`).join('')}</div></div>`;
+}
+function ring(score) {
+  const c = 2 * Math.PI * 38, v = Math.max(0, Math.min(100, score || 0));
+  return `<div class="score"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" stroke="#eee7f7" stroke-width="9" fill="none"/><circle cx="46" cy="46" r="38" stroke="url(#sg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" transform="rotate(-90 46 46)"><animate attributeName="stroke-dashoffset" from="${c}" to="${c * (1 - v / 100)}" dur="1.2s" fill="freeze"/></circle><defs><linearGradient id="sg"><stop offset="0" stop-color="#ff4f8b"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg><b>${v}</b></div>`;
+}
+
+/* floating AI help assistant */
+function initHelp() {
+  document.body.insertAdjacentHTML('beforeend', `
+  <div id="helpHint">👋 Need help? I can assist you!</div>
+  <button id="helpFab" aria-label="Open help assistant">💬</button>
+  <div id="helpPanel" role="dialog" aria-label="AI help assistant"><header><div><b>🤖 VentureMate Help</b><div style="font-size:.76rem;opacity:.9">Ask about any problem on the site</div></div><button class="btn sm ghost" id="helpX" style="padding:4px 10px">✕</button></header>
+  <div class="chatbox" id="helpLog"></div>
+  <div class="chips" style="padding:0 12px 10px">${['Gemini not working', 'How to add budget?', 'Forecast not showing', 'MongoDB error', 'Change password'].map(t => `<button class="chip" data-q="${t}">${t}</button>`).join('')}</div>
+  <div class="foot"><input id="helpIn" placeholder="Type your problem…" maxlength="500"><button class="btn sm" id="helpGo">Send</button></div></div>`);
+  const log = $('#helpLog'), panel = $('#helpPanel');
+  const add = (t, c) => { const d = document.createElement('div'); d.className = 'msg ' + c; d.textContent = t; log.append(d); log.scrollTop = 1e9; return d; };
+  add('Hello! I am the VentureMate AI helper. If you have any problem on the website, type it here or choose an option below.', 'ai');
+  const hint = $('#helpHint'); setTimeout(() => { if (!panel.classList.contains('open')) hint.style.display = 'block'; }, 6000); setTimeout(() => hint.style.display = 'none', 16000);
+  $('#helpFab').onclick = () => { panel.classList.toggle('open'); hint.style.display = 'none'; if (panel.classList.contains('open')) $('#helpIn').focus(); };
+  $('#helpX').onclick = () => panel.classList.remove('open');
+  async function send(q) {
+    q = (q || '').trim(); if (!q) return; add(q, 'me'); $('#helpIn').value = '';
+    const t = add('', 'ai typing'); t.innerHTML = '<i></i><i></i><i></i>';
+    try { const d = await api('/api/chat', { method: 'POST', body: { message: `[Page: ${location.pathname}${document.querySelector('section.on')?.id ? ' / ' + document.querySelector('section.on').id : ''}] ${q}`, mode: 'help' } }); t.className = 'msg ai'; t.textContent = d.reply; }
+    catch (e) { t.className = 'msg ai'; t.textContent = '⚠️ ' + e.message + ' — If the problem continues, please contact the admin.'; }
+    log.scrollTop = 1e9;
+  }
+  $('#helpGo').onclick = () => send($('#helpIn').value); $('#helpIn').onkeydown = e => { if (e.key === 'Enter') send(e.target.value); };
+  $$('#helpPanel [data-q]').forEach(b => b.onclick = () => send(b.dataset.q));
+}
+async function logout() { await api('/api/auth/logout', { method: 'POST' }); showView('login'); }
+
+/* ---------- customer language: English / اردو ---------- */
+function vmLang() { try { return localStorage.getItem('vm-lang') || 'en'; } catch { return 'en'; } }
+const UR = {
+  'Dashboard':'ڈیش بورڈ','Plan':'پلان','My Ideas':'میرے آئیڈیاز','Budget':'بجٹ',
+  'Market & ML':'مارکیٹ اور ایم ایل','Launch Kit':'لانچ کٹ','Advisor':'مشیر',
+  'Generate a plan':'پلان بنائیں','Track your budget':'اپنا بجٹ دیکھیں','Ask the advisor':'مشیر سے پوچھیں',
+  'AI plan with costs, risks & a 4-week action plan.':'لاگت، خطرات اور 4 ہفتوں کے عملی پلان کے ساتھ AI پلان۔',
+  'Know where every rupee goes.':'جانیں ہر روپیہ کہاں جاتا ہے۔',
+  'Friendly English business advice.':'دوستانہ کاروباری مشورہ، آپ کی زبان میں۔',
+  'Auto market updates':'خودکار مارکیٹ اپڈیٹس','Market watch':'مارکیٹ واچ',
+  'Automatically refreshed from Dawn Business and Profit headlines. Tap a headline to read the source.':'Dawn Business اور Profit کی خبروں سے خودکار طور پر تازہ۔ اصل خبر پڑھنے کے لیے سرخی پر کلک کریں۔',
+  'This month at a glance':'اس مہینے کا خلاصہ','Income':'آمدنی','Expenses':'اخراجات',
+  'Planned':'منصوبہ بند','Balance':'بیلنس','Target':'ہدف','Add entry':'اندراج شامل کریں',
+  'Save':'محفوظ کریں','Delete':'حذف کریں','Send':'بھیجیں','Login':'لاگ ان','Log in':'لاگ ان',
+  'Create account':'اکاؤنٹ بنائیں','Logout':'لاگ آؤٹ','Profile':'پروفائل','Settings':'ترتیبات',
+  'Business name':'کاروبار کا نام','Add business':'کاروبار شامل کریں','All / Personal':'تمام / ذاتی',
+  'Your saved ideas':'آپ کے محفوظ آئیڈیاز','No saved ideas yet.':'ابھی کوئی آئیڈیا محفوظ نہیں۔',
+  'Ask anything about your business…':'اپنے کاروبار کے بارے میں کچھ بھی پوچھیں…',
+  'Type your problem…':'اپنا مسئلہ لکھیں…','Need help? I can assist you!':'مدد چاہیے؟ میں حاضر ہوں!',
+  'Hello! I am the VentureMate AI helper. If you have any problem on the website, type it here or choose an option below.':'سلام! میں VentureMate کا AI معاون ہوں۔ ویب سائٹ پر کوئی مسئلہ ہو تو یہاں لکھیں یا نیچے سے منتخب کریں۔',
+  'Please wait…':'براہ کرم انتظار کریں…','Something went wrong.':'کچھ غلط ہو گیا۔',
+  'Could not connect to the server.':'سرور سے رابطہ نہیں ہو سکا۔',
+  'Generate':'بنائیں','City':'شہر','Skills':'مہارتیں','Customers':'گاہک','Time':'وقت',
+  'Monthly target':'ماہانہ ہدف','AI budget review':'AI بجٹ جائزہ','Forecast':'پیش گوئی',
+  'Market observations':'مارکیٹ مشاہدات','Add observation':'مشاہدہ شامل کریں',
+  'Delivery charges':'ڈیلیوری چارجز','Average':'اوسط','Live':'لائیو','Auto · PSX':'خودکار · PSX',
+  'Last saved value':'آخری محفوظ قیمت','Change password':'پاس ورڈ تبدیل کریں',
+  'Current password':'موجودہ پاس ورڈ','New password':'نیا پاس ورڈ','Email':'ای میل',
+  'Password':'پاس ورڈ','Your name':'آپ کا نام','Welcome back':'خوش آمدید',
+  'RISK TAKERS ARE MONEY MAKERS':'خطرہ اٹھانے والے ہی کمانے والے ہیں'
+};
+const UR_REVERSE = Object.fromEntries(Object.entries(UR).map(([en, ur]) => [ur, en]));
+function translatePage() {
+  const ur = vmLang() === 'ur';
+  const map = ur ? UR : UR_REVERSE;
+  document.documentElement.lang = ur ? 'ur' : 'en';
+  document.documentElement.dir = ur ? 'rtl' : 'ltr';
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => {
+    const raw = n.nodeValue, key = raw.trim();
+    if (map[key]) n.nodeValue = raw.replace(key, map[key]);
+  });
+  $$('[placeholder]').forEach(el => { if (map[el.placeholder]) el.placeholder = map[el.placeholder]; });
+  const btn = $('#langToggle');
+  if (btn) btn.textContent = ur ? 'English' : 'اردو';
+}
+function setLang(lang) {
+  try { localStorage.setItem('vm-lang', lang); } catch { }
+  translatePage();
+}
+function initLangToggle() {
+  if ($('#langToggle')) return;
+  const btn = document.createElement('button');
+  btn.id = 'langToggle'; btn.type = 'button'; btn.className = 'btn sm ghost';
+  btn.title = 'Language / زبان';
+  btn.style.cssText = 'position:fixed;top:14px;inset-inline-end:14px;z-index:999;background:rgba(255,255,255,.9);border-radius:999px;padding:7px 16px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.15)';
+  btn.onclick = () => setLang(vmLang() === 'ur' ? 'en' : 'ur');
+  document.body.append(btn);
+  translatePage();
+  let timer;
+  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(translatePage, 250); })
+    .observe(document.body, { childList: true, subtree: true });
+}
+document.addEventListener('DOMContentLoaded', initLangToggle);
+
+</script>
+<script>
+/* VentureMate user panel */
+const today = new Date().toISOString().slice(0, 10), thisMonth = today.slice(0, 7);
+let lastIdea = null, ideasCache = [];
+const currentBusinessId = () => String(window.currentBusinessId ?? localStorage.getItem('vm_business_id') ?? '0');
+$('#dots').innerHTML = themeDots(); $('#heroArt').innerHTML = ART.hero + '<div class="orbit"><span style="left:50%;top:0;margin:-12px 0 0 -42px">✦ Innovation</span><span style="left:100%;top:50%;margin:-12px 0 0 -48px">✦ Technology</span><span style="left:50%;top:100%;margin:-12px 0 0 -36px">✦ Strategy</span><span style="left:0;top:50%;margin:-12px 0 0 -30px">✦ Growth</span></div>'; initHelp();
+
+/* navigation */
+function go(p) {
+  $$('#view-app section.page').forEach(s => s.classList.toggle('on', s.id === p));
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  scrollTo({ top: 0, behavior: 'smooth' });
+  ({ dash: loadDash, launch: loadLaunch, ideas: loadIdeas, budget: loadBudget, market: loadMarket })[p]?.();
+}
+$$('#tabs button').forEach(b => b.onclick = () => go(b.dataset.p));
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); if (!e.target.closest('#menu,#av')) $('#menu').classList.remove('open'); });
+$('#av').onclick = () => $('#menu').classList.toggle('open');
+$('#mProfile').onclick = () => { $('#menu').classList.remove('open'); $('#profModal').classList.add('open'); };
+$('#pClose').onclick = () => $('#profModal').classList.remove('open');
+$('#pSave').onclick = e => busy(e.target, async () => {
+  await api('/api/auth/profile', { method: 'POST', body: { name: $('#pName').value, old_password: $('#pOld').value, new_password: $('#pNew').value } });
+  toast('Profile updated ✅', 'good'); setTimeout(() => location.reload(), 700);
+});
+
+/* ---------- dashboard ---------- */
+const arrow = t => t === 'rising' ? ['up', '▲ Rising'] : t === 'falling' ? ['down', '▼ Cooling'] : t === 'new' ? ['new', '✦ New'] : ['stable', '● Stable'];
+async function loadDash() {
+  const d = await api('/api/dashboard?business_id=' + encodeURIComponent(currentBusinessId())).catch(e => (toast(e.message, 'bad'), null)); if (!d) return;
+  const f = d.finance;
+  $('#kpis').innerHTML = [
+    ['💰', 'Income this month', pkr(f.income), 'var(--grad2)'], ['🧾', 'Expenses', pkr(f.expenses), 'var(--grad3)'],
+    ['🎯', f.target ? 'Budget left' : 'Budget target', f.target ? pkr(f.remaining) : 'Not set', 'var(--grad)'],
+    ['💡', 'Saved ideas', d.ideas + (d.best_idea ? ` · best ${d.best_idea.score}/100` : ''), 'linear-gradient(135deg,#ffb703,#ff7a45)']
+  ].map(k => `<div class="card kpi tilt"><div class="ic" style="background:${k[3]}">${k[0]}</div><div><small>${k[1]}</small><b>${esc(k[2])}</b></div></div>`).join('');
+  const pct = f.target ? Math.min(100, Math.round((f.expenses + f.planned) / f.target * 100)) : 0;
+  $('#bLbl').textContent = f.target ? `${pct}% of ${pkr(f.target)} budget used (expenses + planned)` : 'Set a monthly target in Budget to see progress.';
+  $('#bBar').style.width = pct + '%'; $('#dDonut').innerHTML = donut(f.categories);
+  // ticker
+  const items = [...d.updates.map(u => `${esc(u.emoji || '📈')} <b>${esc(u.title)}</b> <span class="tag ${u.direction}">${u.direction === 'up' ? '▲' : u.direction === 'down' ? '▼' : '●'} ${esc(u.segment || '')}</span>`),
+  ...d.movers.slice(0, 6).map(m => `📊 <b>${esc(m.segment)}</b> demand ${m.demand}/5 <span class="tag ${arrow(m.trend)[0]}">${arrow(m.trend)[1]}</span>`)];
+  $('#ticker').hidden = !items.length; $('#tickerIn').innerHTML = [...items, ...items].map(i => `<span>${i}</span>`).join('');
+  // movers
+  $('#movers').innerHTML = d.movers.length ? d.movers.slice(0, 9).map(m => {
+    const [cls, lbl] = arrow(m.trend), col = cls === 'up' ? '#12cf9a' : cls === 'down' ? '#ff4f6d' : '#ffb703';
+    return `<div class="card mover tilt"><div class="top"><div><h4>${esc(m.segment.replace(' (fictional)', ''))}${m.fictional ? '<span class="fiction">fictional demo</span>' : ''}</h4><div class="sub">Demand ${m.demand}/5${m.demand_change != null ? ` (${m.demand_change > 0 ? '+' : ''}${m.demand_change})` : ''}</div></div><span class="tag ${cls}">${lbl}</span></div>
+    <div class="big">${m.price ? pkr(m.price) : '—'} ${m.price_change_pct != null ? `<small class="tag ${m.price_change_pct >= 0 ? 'up' : 'down'}">${m.price_change_pct > 0 ? '+' : ''}${m.price_change_pct}%</small>` : ''}</div>
+    ${spark(m.demand_series, col)}<div class="sub" style="font-size:.78rem">${m.forecast_demand != null ? `🔮 Next month forecast: demand ${m.forecast_demand}/5${m.forecast_price ? ', ' + pkr(Math.round(m.forecast_price)) : ''}` : `Based on ${m.months} month(s) — need 3+ for a forecast`}</div></div>`;
+  }).join('') : `<div class="card" style="grid-column:1/-1">${emptyBox('No market data yet — add observations or load the fictional demo in Market & ML.')}</div>`;
+  renderUpdates(d.updates);
+  $('#feat').innerHTML = [['bulb', 'Generate a plan', 'AI plan with costs, risks & a 4-week action plan.', 'plan'], ['wallet', 'Track your budget', 'Know where every rupee goes.', 'budget'], ['chat', 'Ask the advisor', 'Friendly English business advice.', 'advisor']]
+    .map(c => `<div class="card tilt" style="cursor:pointer;text-align:center" data-go="${c[3]}"><div class="float-art" style="width:110px;margin:0 auto">${ART[c[0]]}</div><h3 style="margin:8px 0 4px">${c[1]}</h3><div class="sub">${c[2]}</div><div class="sub" style="margin-top:8px;font-weight:700;color:var(--accent,#7a4dff)">Tap to open →</div></div>`).join('');
+  enhance();
+}
+
+
+function timeAgo(ts) {
+  if (!ts) return '';
+  const mins = Math.max(0, Math.round((Date.now() - new Date(ts.replace(' ', 'T')).getTime()) / 60000));
+  if (!isFinite(mins)) return '';
+  return mins < 60 ? mins + ' min ago' : mins < 1440 ? Math.round(mins / 60) + ' hr ago' : Math.round(mins / 1440) + ' day ago';
+}
+function renderUpdates(updates) {
+  $('#updates').innerHTML = updates && updates.length ? updates.slice(0, 6).map(u => {
+    const title = u.url ? `<a href="${esc(u.url)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">${esc(u.title)} ↗</a>` : esc(u.title);
+    const meta = [u.segment, u.source, timeAgo(u.created_at)].filter(Boolean).join(' · ');
+    return `<div class="upd"><div class="em">${esc(u.emoji || '📈')}</div><div><b>${title} <span class="tag ${esc(u.direction)}">${esc(u.direction)}</span></b><div class="sub">${esc(u.note || '')}</div><div class="sub" style="font-size:.76rem">${esc(meta)}</div></div></div>`;
+  }).join('') : emptyBox('Auto market updates are loading…');
+}
+async function loadAutoTrends() {
+  try {
+    const d = await api('/api/market/trends/auto');
+    if (d.updates && d.updates.length) {
+      renderUpdates(d.updates.map(u => ({ ...u, created_at: u.published_at })));
+    }
+    if (d.refreshing) setTimeout(loadAutoTrends, 6000);
+  } catch (e) { /* keep whatever the dashboard already showed */ }
+}
+setInterval(loadAutoTrends, 300000);
+
+/* ---------- plan generator ---------- */
+function ideaHTML(i, saved) {
+  const costs = (i.cost_estimate || []).map(c => `<tr><td>${esc(c.item)}</td><td style="text-align:right">${pkr(c.amount)}</td></tr>`).join('');
+  return `<div class="card"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${ring(i.score)}<div style="flex:1;min-width:220px"><span class="tag up">${esc(i.category)}</span><h2 style="margin:6px 0">${esc(i.name)}</h2><div class="sub">${esc(i.score_explanation)}</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${saved ? '' : '<button class="btn" id="saveIdea">💾 Save idea</button>'}<button class="btn alt" id="impCost">⬇️ Import costs to budget</button></div></div></div>
+  <div class="grid g2" style="margin-top:18px"><div class="card"><h3>🎯 Problem &amp; audience</h3><p>${esc(i.problem)}</p><p style="margin-top:8px"><b>Audience:</b> ${esc(i.audience)}</p><h3 style="margin-top:14px">✅ Solution</h3><p>${esc(i.solution)}</p></div>
+  <div class="card"><h3>💸 Startup costs <span class="tag stable">${esc(i.cost_total)}</span></h3><table><tbody>${costs}</tbody></table></div>
+  <div class="card"><h3>⚠️ Risks</h3><ul class="clean">${(i.risks || []).map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>🗓️ 4-week action plan</h3><ul class="clean">${(i.action_plan || []).map(r => `<li>${esc(r)}</li>`).join('')}</ul></div></div>
+  <div class="card" style="margin-top:18px"><h3>📘 Full plan</h3><div class="pre">${esc(i.detailed_desc)}</div></div>`;
+}
+function bindIdea(i, saved) {
+  if ($('#saveIdea')) $('#saveIdea').onclick = e => busy(e.target, async () => { await api('/api/ideas', { method: 'POST', body: i }); toast('Idea saved 🎉', 'good'); e.target.remove(); });
+  $('#impCost').onclick = e => busy(e.target, async () => {
+    for (const c of (i.cost_estimate || [])) if (c.amount > 0) await api('/api/finance', { method: 'POST', body: { entry_type: 'planned', category: String(c.item).slice(0, 60), amount: c.amount, entry_date: today, note: 'Imported from plan: ' + i.name, business_id: currentBusinessId() } });
+    toast('Costs added as planned entries ✅', 'good');
+  });
+}
+$('#gGo').onclick = e => busy(e.target, async () => {
+  $('#planOut').innerHTML = `<div class="card"><div class="empty"><div style="width:90px;margin:auto">${ART.bulb}</div>Gemini is crafting your plan… (up to a minute)</div></div>`;
+  try {
+    const d = await api('/api/generate', { method: 'POST', body: { budget: $('#gBudget').value, city: $('#gCity').value, timeAvailable: $('#gTime').value, skills: $('#gSkills').value, interests: $('#gInt').value, target_market: $('#gMarket').value, resources: $('#gRes').value } });
+    lastIdea = d.idea; $('#planOut').innerHTML = ideaHTML(lastIdea, false); bindIdea(lastIdea, false); $('#planOut').scrollIntoView({ behavior: 'smooth' });
+  } catch (err) { $('#planOut').innerHTML = ''; throw err; }
+});
+
+/* ---------- ideas ---------- */
+async function loadIdeas() {
+  const d = await api('/api/ideas').catch(e => (toast(e.message, 'bad'), null)); if (!d) return; ideasCache = d.ideas; $('#ideaView').innerHTML = '';
+  $('#ideaList').innerHTML = d.ideas.length ? d.ideas.map((i, n) => `<div class="card tilt"><div style="display:flex;gap:14px;align-items:center">${ring(i.score)}<div style="flex:1"><span class="tag up">${esc(i.category)}</span><h3 style="margin:4px 0">${esc(i.name)}</h3><div class="sub">${esc(i.budget)} · ${esc(i.cost_total)}</div></div></div>
+   <div class="chips" style="margin-top:12px"><button class="btn sm" data-v="${n}">View plan</button><button class="btn sm danger" data-d="${i.id}">Delete</button></div></div>`).join('') : `<div class="card" style="grid-column:1/-1">${emptyBox('No saved ideas yet. Generate one in the Plan tab!')}</div>`;
+  $$('#ideaList [data-v]').forEach(b => b.onclick = () => { const i = ideasCache[b.dataset.v]; $('#ideaView').innerHTML = ideaHTML(i, true); bindIdea(i, true); $('#ideaView').scrollIntoView({ behavior: 'smooth' }); });
+  $$('#ideaList [data-d]').forEach(b => b.onclick = async () => { if (confirm('Delete this idea?')) { await api('/api/ideas/' + b.dataset.d, { method: 'DELETE' }); loadIdeas(); } });
+  enhance();
+}
+
+/* ---------- budget ---------- */
+$('#bMonth').value = thisMonth; $('#eDate').value = today; $('#oDate').value = today;
+$('#bMonth').onchange = loadBudget;
+async function loadBudget() { try { renderBudget(await api('/api/finance?month=' + encodeURIComponent($('#bMonth').value) + '&business_id=' + encodeURIComponent(currentBusinessId()))); } catch (e) { toast(e.message, 'bad'); } }
+function renderBudget(f) {
+  $('#bKpis').innerHTML = [['💰', 'Income', pkr(f.income), 'var(--grad2)'], ['🧾', 'Expenses', pkr(f.expenses), 'var(--grad3)'], ['🗓️', 'Planned costs', pkr(f.planned), 'var(--grad)'], ['⚖️', 'Cash difference', pkr(f.balance), 'linear-gradient(135deg,#ffb703,#ff7a45)']]
+    .map(k => `<div class="card kpi tilt"><div class="ic" style="background:${k[3]}">${k[0]}</div><div><small>${k[1]}</small><b>${esc(k[2])}</b></div></div>`).join('');
+  $('#tAmt').value = f.target || ''; $('#bDonut').innerHTML = donut(f.categories);
+  $('#eBody').innerHTML = f.entries.length ? f.entries.map(e => `<tr><td>${esc(e.entry_date)}</td><td><span class="tag ${e.entry_type === 'income' ? 'up' : e.entry_type === 'expense' ? 'down' : 'stable'}">${esc(e.entry_type)}</span></td><td>${esc(e.category)}</td><td><b>${pkr(e.amount)}</b></td><td>${esc(e.note)}</td><td><button class="btn sm danger" data-x="${esc(e.id)}">✕</button></td></tr>`).join('') : `<tr><td colspan="6">${emptyBox('No entries this month.')}</td></tr>`;
+  $$('#eBody [data-x]').forEach(b => b.onclick = async () => { await api('/api/finance/' + b.dataset.x, { method: 'DELETE' }); loadBudget(); });
+  enhance();
+}
+$('#eGo').onclick = e => busy(e.target, async () => {
+  const d = await api('/api/finance', { method: 'POST', body: { entry_type: $('#eType').value, category: $('#eCat').value, amount: $('#eAmt').value, entry_date: $('#eDate').value, note: $('#eNote').value, business_id: currentBusinessId() } });
+  $('#eAmt').value = $('#eNote').value = ''; toast('Entry added ✅', 'good'); if ($('#eDate').value.slice(0, 7) !== $('#bMonth').value) $('#bMonth').value = $('#eDate').value.slice(0, 7); loadBudget();
+});
+$('#tGo').onclick = e => busy(e.target, async () => { renderBudget(await api('/api/finance/target', { method: 'POST', body: { month: $('#bMonth').value, amount: $('#tAmt').value || 0, business_id: currentBusinessId() } })); toast('Target saved 🎯', 'good'); });
+$('#bAi').onclick = e => busy(e.target, async () => { const d = await api('/api/finance/insights', { method: 'POST', body: { month: $('#bMonth').value, business_id: currentBusinessId() } }); const o = $('#bInsight'); o.style.display = 'block'; o.textContent = d.insight; });
+
+/* ---------- market ---------- */
+async function loadMarket(keep) {
+  const d = await api('/api/market').catch(e => (toast(e.message, 'bad'), null)); if (!d) return;
+  const cur = keep || $('#mSeg').value;
+  $('#mSeg').innerHTML = d.segments.length ? d.segments.map(s => `<option>${esc(s)}</option>`).join('') : '<option value="">— no segments yet —</option>';
+  $('#segList').innerHTML = d.segments.map(s => `<option value="${esc(s)}">`).join(''); if (cur && d.segments.includes(cur)) $('#mSeg').value = cur;
+  $('#oBody').innerHTML = d.observations.length ? d.observations.slice(0, 60).map(o => `<tr><td>${esc(o.observed_on)}</td><td>${esc(o.segment)}</td><td>${o.observed_price != null ? pkr(o.observed_price) : '—'}</td><td>${'★'.repeat(o.demand_score)}</td><td>${esc(o.source)}</td><td><button class="btn sm danger" data-x="${esc(o.id)}">✕</button></td></tr>`).join('') : `<tr><td colspan="6">${emptyBox('No observations yet.')}</td></tr>`;
+  $$('#oBody [data-x]').forEach(b => b.onclick = async () => { try { await api('/api/market/' + b.dataset.x, { method: 'DELETE' }); loadMarket(); } catch (e) { toast(e.message, 'bad'); } });
+  if ($('#mSeg').value) analyze(); else { $('#mChart').innerHTML = emptyBox('Add an observation or load the demo data to see trends.'); $('#mFore').innerHTML = $('#mTable').innerHTML = ''; }
+}
+async function analyze() {
+  const seg = $('#mSeg').value; if (!seg) return; const a = await api('/api/market/analysis?segment=' + encodeURIComponent(seg)); const m = a.monthly, fc = a.forecast;
+  const labels = m.map(x => x.month.slice(2)), ser = [{ name: 'Avg demand (1–5)', color: '#7a4dff', data: m.map(x => x.average_demand) }];
+  let pl = m.map(x => x.average_price); if (pl.some(v => v != null)) ser.push({ name: 'Avg price (PKR)', color: '#ff4f8b', data: pl, axis: 'p' });
+  // draw price and demand separately (different scales)
+  const dl = [...labels], dd = [...m.map(x => x.average_demand)], pp = [...pl];
+  if (fc.demand_score.value != null) { dl.push(fc.demand_score.forecast_month.slice(2) + '*'); dd.push(fc.demand_score.value); pp.push(fc.average_price.value); }
+  $('#mChart').innerHTML = `<div class="grid g2"><div>${lineChart(dl, [{ name: 'Demand (1–5)', color: '#7a4dff', data: dd, forecast: fc.demand_score.value != null }], 220)}</div><div>${lineChart(dl, [{ name: 'Price (PKR)', color: '#ff4f8b', data: pp, forecast: fc.average_price.value != null }], 220)}</div></div><div class="sub">* open circle = linear-regression forecast for next month.</div>`;
+  const card = (t, f, fmt) => { const [c, l] = arrow(f.trend === 'not enough data' ? 'new' : f.trend); return `<div class="card tilt" style="padding:14px;background:var(--bg)"><small class="sub">${t}</small><div style="font-size:1.35rem;font-weight:800">${f.value != null ? fmt(f.value) : '—'}</div><span class="tag ${c}">${f.value != null ? l : 'Need 3+ months'}</span></div>`; };
+  $('#mFore').innerHTML = card('Next-month price', fc.average_price, v => pkr(Math.round(v))) + card('Next-month demand', fc.demand_score, v => v + ' / 5');
+  $('#mTable').innerHTML = `<table><thead><tr><th>Month</th><th>Obs.</th><th>Avg price</th><th>Avg demand</th></tr></thead><tbody>${m.map(x => `<tr><td>${esc(x.month)}</td><td>${x.observations}</td><td>${x.average_price ? pkr(x.average_price) : '—'}</td><td>${x.average_demand}</td></tr>`).join('')}</tbody></table>`; enhance();
+}
+$('#mSeg').onchange = analyze;
+$('#oGo').onclick = e => busy(e.target, async () => {
+  const seg = $('#oSeg').value.trim(); await api('/api/market', { method: 'POST', body: { segment: seg, observation: $('#oObs').value, observed_price: $('#oPrice').value, demand_score: $('#oDem').value, source: $('#oSrc').value, observed_on: $('#oDate').value } });
+  $('#oObs').value = $('#oPrice').value = ''; toast('Observation saved ✅', 'good'); loadMarket(seg);
+});
+$('#mDemo').onclick = e => busy(e.target, async () => { const d = await api('/api/market/demo', { method: 'POST' }); toast(d.already_loaded ? 'Demo already loaded' : 'Fictional demo loaded 🎈', 'good'); loadMarket(d.segment); });
+$('#mAi').onclick = e => busy(e.target, async () => { const d = await api('/api/market/insights', { method: 'POST', body: { segment: $('#mSeg').value } }); $('#mAiOut').textContent = d.insight; $('#mSrcs').innerHTML = ''; });
+$('#mLive').onclick = e => busy(e.target, async () => {
+  const d = await api('/api/market/live-search', { method: 'POST', body: { segment: $('#mSeg').value || $('#oSeg').value, city: $('#mCity').value } });
+  $('#mAiOut').textContent = `🌐 Live scan · ${d.searched_on}\n\n` + d.report;
+  $('#mSrcs').innerHTML = d.sources.length ? `<h3 style="margin:12px 0 6px">Sources</h3><ul class="clean">${d.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul>` : '';
+});
+
+/* ---------- advisor chat ---------- */
+async function ask() {
+  const q = $('#chIn').value.trim(); if (!q) return; const log = $('#chat');
+  const add = (t, c) => { const d = document.createElement('div'); d.className = 'msg ' + c; d.textContent = t; log.append(d); log.scrollTop = 1e9; return d; };
+  add(q, 'me'); $('#chIn').value = ''; const t = add('', 'ai typing'); t.innerHTML = '<i></i><i></i><i></i>';
+  try { const d = await api('/api/chat', { method: 'POST', body: { message: q } }); t.className = 'msg ai'; t.textContent = d.reply; } catch (e) { t.className = 'msg ai'; t.textContent = '⚠️ ' + e.message; }
+  log.scrollTop = 1e9;
+}
+$('#chGo').onclick = ask; $('#chIn').onkeydown = e => { if (e.key === 'Enter') ask(); };
+/* ---------- launch kit ---------- */
+async function loadLaunch() {
+  try { ideasCache = (await api('/api/ideas')).ideas; } catch { }
+  const o = []; if (lastIdea) o.push(`<option value="L">Latest generated: ${esc(lastIdea.name)}</option>`);
+  ideasCache.forEach((i, n) => o.push(`<option value="${n}">${esc(i.name)}</option>`));
+  $('#lkSel').innerHTML = o.join('') || '<option value="">No idea yet — generate a plan first</option>';
+}
+$('#lkGo').onclick = e => busy(e.target, async () => {
+  const v = $('#lkSel').value, i = v === 'L' ? lastIdea : ideasCache[+v];
+  if (!i) throw new Error('Please generate or save a plan first.');
+  const d = await api('/api/launch-kit', { method: 'POST', body: { name: i.name, category: i.category, problem: i.problem, audience: i.audience, solution: i.solution, city: $('#gCity').value } });
+  const cards = [['📱 Instagram bio & post', d.instagram], ['✉️ WhatsApp announcement', d.whatsapp],
+                 ['🎁 First offer & price line', d.offer], ['🗓️ 7-day content plan', d.calendar],
+                 ['❓ Customer questions', d.questions]];
+  $('#lkOut').innerHTML = cards.map(([t, x], n) =>
+    `<div class="card tilt"><h3>${t}</h3><div class="pre">${esc(x || 'Not generated — try again.')}</div>
+     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+       <button class="btn sm ghost" data-c="${n}">📋 Copy</button>
+       ${n === 1 && d.whatsapp ? `<a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(d.whatsapp)}">Share on WhatsApp</a>` : ''}
+     </div></div>`).join('') +
+    `<div class="card tilt" style="text-align:center"><div style="width:110px;margin:0 auto">${ART.rocket || ''}</div>
+     <h3 style="margin:8px 0 4px">Ready to launch 🚀</h3>
+     <div class="sub">Download the full kit as a text file and keep it with your plan.</div>
+     <button class="btn sm sun" id="lkDownload" style="margin-top:12px">⬇️ Download full kit</button></div>`;
+  $$('#lkOut [data-c]').forEach(b => b.onclick = () => navigator.clipboard.writeText(cards[b.dataset.c][1] || '').then(() => toast('Copied 📋', 'good')));
+  $('#lkDownload').onclick = () => {
+    const text = cards.map(([t, x]) => t + '\n' + (x || '')).join('\n\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+    a.download = 'venturemate-launch-kit.txt'; a.click(); URL.revokeObjectURL(a.href);
+  };
+  enhance(); translatePage();
+});
+
+/* Gemini / storage status pill */
+fetch('/api/status').then(r => r.json()).then(s => {
+  const g = $('#gstat'); g.className = 'tag ' + (s.gemini_configured ? 'up' : 'down');
+  g.textContent = s.gemini_configured ? '● Gemini connected' : '● Gemini key missing'; g.title = 'Storage: ' + s.finance_storage;
+}).catch(() => { $('#gstat').textContent = 'Status unavailable'; });
+window.startApp = () => { loadDash(); loadAutoTrends(); };
+
+</script>
+<script>
+window.startAdmin = (() => { let started=false; return () => { if(started) return; started=true;
+$('#adm-dots').innerHTML = themeDots(); $('#adm-heroArt').innerHTML = ART.chart;
+const ME = { id: null };
+function go(p) { $$('#view-admin section.page').forEach(s => s.classList.toggle('on', s.id === p)); $$('#adm-tabs button').forEach(b => b.classList.toggle('on', b.dataset.p === p)); ({ 'adm-ov': loadOv, 'adm-us': loadUsers, 'adm-tr': loadTrends, 'adm-mk': loadMarket })[p]?.(); }
+$$('#adm-tabs button').forEach(b => b.onclick = () => go(b.dataset.p));
+async function loadOv() {
+  const d = await api('/api/admin/stats'), s = d.stats;
+  $('#adm-stats').innerHTML = [['👥', 'Users', s.users, 'var(--grad)'], ['🆕', 'New this week', s.new_week, 'var(--grad2)'], ['💡', 'Saved ideas', s.ideas, 'var(--grad3)'], ['🧾', 'Finance entries', s.finance_entries, 'linear-gradient(135deg,#ffb703,#ff7a45)'], ['🗂️', 'Market observations', s.observations, 'var(--grad2)'], ['📣', 'Trend updates', s.updates, 'var(--grad)'], ['🛡️', 'Admins', s.admins, 'var(--grad3)'], ['🚫', 'Blocked', s.blocked, 'linear-gradient(135deg,#ff5470,#ff8a00)']]
+    .map(k => `<div class="card kpi tilt"><div class="ic" style="background:${k[3]}">${k[0]}</div><div><small>${k[1]}</small><b>${k[2]}</b></div></div>`).join('');
+  $('#adm-signups').innerHTML = d.signups.length ? lineChart(d.signups.map(x => x.d.slice(5)), [{ name: 'Sign-ups', color: '#7a4dff', data: d.signups.map(x => x.n) }], 200) : emptyBox('No sign-ups yet');
+  const mx = Math.max(1, ...d.categories.map(c => c.n));
+  $('#adm-cats').innerHTML = d.categories.length ? d.categories.map(c => `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:.88rem"><span>${esc(c.category)}</span><b>${c.n}</b></div><div class="bar-track"><i style="width:${c.n / mx * 100}%"></i></div></div>`).join('') : emptyBox('No ideas saved yet'); enhance();
+}
+async function loadUsers() {
+  const d = await api('/api/admin/users');
+  $('#adm-uBody').innerHTML = d.users.map(u => `<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.email)}</td><td><span class="tag ${u.role === 'admin' ? 'stable' : 'up'}">${esc(u.role)}</span></td><td><span class="tag ${u.status === 'active' ? 'up' : 'down'}">${esc(u.status)}</span></td><td>${u.ideas}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>${esc((u.last_login || '—').slice(0, 16))}</td>
+   <td><div class="chips">${u.status === 'active' ? `<button class="btn sm ghost" data-a="block" data-i="${u.id}">Block</button>` : `<button class="btn sm alt" data-a="unblock" data-i="${u.id}">Unblock</button>`}
+   ${u.role === 'admin' ? `<button class="btn sm ghost" data-a="make_user" data-i="${u.id}">Demote</button>` : `<button class="btn sm ghost" data-a="make_admin" data-i="${u.id}">Make admin</button>`}<button class="btn sm danger" data-a="delete" data-i="${u.id}">Delete</button></div></td></tr>`).join('');
+  $$('#adm-uBody [data-a]').forEach(b => b.onclick = async () => {
+    if (b.dataset.a === 'delete' && !confirm('Delete this user and all their data? This cannot be undone.')) return;
+    try { await api('/api/admin/users/' + b.dataset.i, { method: 'POST', body: { action: b.dataset.a } }); toast('Done ✅', 'good'); loadUsers(); } catch (e) { toast(e.message, 'bad'); }
+  });
+}
+async function loadTrends() {
+  const d = await api('/api/admin/trends'); renderTrends(d.updates);
+}
+function renderTrends(list) {
+  $('#adm-tList').innerHTML = list.length ? list.map(u => `<div class="upd"><div class="em">${esc(u.emoji)}</div><div style="flex:1"><b>${esc(u.title)} <span class="tag ${u.direction}">${u.direction}</span></b><span class="sub">${esc(u.note || '')} ${u.segment ? '· ' + esc(u.segment) : ''} · ${esc(u.created_at.slice(0, 10))}</span></div><button class="btn sm danger" data-x="${u.id}">✕</button></div>`).join('') : emptyBox('Nothing published yet.');
+  $$('#adm-tList [data-x]').forEach(b => b.onclick = async () => { await api('/api/admin/trends/' + b.dataset.x, { method: 'DELETE' }); loadTrends(); });
+}
+$('#adm-tGo').onclick = e => busy(e.target, async () => {
+  const d = await api('/api/admin/trends', { method: 'POST', body: { title: $('#adm-tTitle').value, segment: $('#adm-tSeg').value, direction: $('#adm-tDir').value, note: $('#adm-tNote').value, emoji: $('#adm-tEm').value } });
+  $('#adm-tTitle').value = $('#adm-tSeg').value = $('#adm-tNote').value = ''; toast('Published 📣', 'good'); renderTrends(d.updates);
+});
+async function loadMarket() {
+  const d = await api('/api/market');
+  $('#adm-mBody').innerHTML = d.observations.length ? d.observations.map(o => `<tr><td>${esc(o.observed_on)}</td><td>${esc(o.segment)}</td><td>${o.observed_price != null ? pkr(o.observed_price) : '—'}</td><td>${o.demand_score}/5</td><td>${esc(o.observation)}</td><td>${esc(o.source)}</td><td><button class="btn sm danger" data-x="${esc(o.id)}">✕</button></td></tr>`).join('') : `<tr><td colspan="7">${emptyBox('No observations.')}</td></tr>`;
+  $$('#adm-mBody [data-x]').forEach(b => b.onclick = async () => { await api('/api/market/' + b.dataset.x, { method: 'DELETE' }); loadMarket(); });
+}
+loadOv();
+
+loadOv(); }; })();
+</script>
+<script>
+
+$('#art').innerHTML=ART.hero;enhance();
+let reg=false;
+function mode(r){reg=r;$('#tL').classList.toggle('on',!r);$('#tR').classList.toggle('on',r);$('#nameBox').style.display=r?'block':'none';
+ $('#ttl').textContent=r?'Join VentureMate 🎉':'Welcome back 👋';$('#sub').textContent=r?'Create your free account in seconds.':'Log in to open your dashboard.';
+ $('#go').textContent=r?'Create account':'Login';$('#hint').textContent=r?'(8+ characters)':'';$('#pw').autocomplete=r?'new-password':'current-password';$('#err').textContent=''}
+$('#tL').onclick=()=>mode(false);$('#tR').onclick=()=>mode(true);
+async function submit(){
+ const body={email:$('#email').value,password:$('#pw').value};if(reg)body.name=$('#name').value;
+ const b=$('#go');b.disabled=true;$('#err').textContent='';
+ try{await api(reg?'/api/auth/register':'/api/auth/login',{method:'POST',body});location.href='/'}
+ catch(e){$('#err').textContent=e.message}finally{b.disabled=false}}
+$('#go').onclick=submit;document.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+
+</script>
+<script>
+
+function addEyeToAllPasswords(){
+  document.querySelectorAll('input[type="password"]').forEach(function(inp){
+    if(inp.dataset.eyeDone) return;
+    inp.dataset.eyeDone = "1";
+    inp.style.paddingRight = "42px";
+    var wrapper = document.createElement('div');
+    wrapper.style.position = "relative";
+    inp.parentNode.insertBefore(wrapper, inp);
+    wrapper.appendChild(inp);
+    var eye = document.createElement('span');
+    eye.textContent = "👁️";
+    eye.style.cssText = "position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:18px; z-index:5;";
+    eye.onclick = function(){
+      if(inp.type === 'password'){
+        inp.type = 'text';
+        eye.textContent = '🙈';
+      } else {
+        inp.type = 'password';
+        eye.textContent = '👁️';
+      }
+    };
+    wrapper.appendChild(eye);
+  });
+}
+addEyeToAllPasswords();
+document.addEventListener('click', function(){ setTimeout(addEyeToAllPasswords, 100); });
+
+</script>
+<script>
+
+// ===== EYE FEATURE 👁️ =====
+function togglePass(id, el){
+  const inp = document.getElementById(id);
+  if(inp.type === 'password'){
+    inp.type = 'text';
+    el.textContent = '🙈';
+  } else {
+    inp.type = 'password';
+    el.textContent = '👁️';
+  }
+}
+
+// ===== MULTI-BUSINESS + DELIVERY =====
+window.currentBusinessId = localStorage.getItem('vm_business_id') || '0';
+
+async function loadBusinesses(){
+  try{
+    const res = await fetch('/api/businesses');
+    const data = await res.json();
+    const sel = document.getElementById('business-select');
+    if(!sel) return;
+    sel.innerHTML = '<option value="0">All / Personal</option>';
+    (data.businesses||[]).forEach(b=>{
+      const opt = document.createElement('option');
+      opt.value = b.id; opt.textContent = b.name;
+      if(String(b.id) === String(window.currentBusinessId)) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    if (![...sel.options].some(o => o.value === String(window.currentBusinessId))) {
+      window.currentBusinessId = '0';
+      localStorage.setItem('vm_business_id', '0');
+    }
+    sel.value = window.currentBusinessId;
+  }catch(e){ console.log(e); }
+}
+async function addBusiness(){
+  const inp = document.getElementById('new-business-name');
+  const name = inp.value.trim();
+  if(!name) return alert('Please enter a business name.');
+  const r = await fetch('/api/businesses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})});
+  const d = await r.json();
+  if(d.ok){ inp.value=''; await loadBusinesses(); document.getElementById('business-select').value = d.id; window.currentBusinessId = String(d.id); localStorage.setItem('vm_business_id', String(d.id)); window.dispatchEvent(new Event('businessChanged')); alert('Business added: ' + name); }
+  else alert(d.error || 'Error');
+}
+document.getElementById('business-select')?.addEventListener('change', (e)=>{
+  window.currentBusinessId = e.target.value;
+  localStorage.setItem('vm_business_id', e.target.value);
+  window.dispatchEvent(new Event('businessChanged'));
+  if (typeof loadBudget === 'function') loadBudget();
+  if (typeof loadDash === 'function') loadDash();
+});
+
+async function loadRates(){
+  try{
+    const res = await fetch('/api/market-watch');
+    const data = await res.json();
+    if(!data.ok) return;
+    if(data.rates.usd_pkr){
+      document.getElementById('usd-rate').innerText = 'Rs ' + data.rates.usd_pkr.value;
+      document.getElementById('usd-change').innerText = 'Change: ' + (data.rates.usd_pkr.change_pct ?? 0) + '% ' + (data.rates.usd_pkr.stale ? '(Old)' : '');
+    }
+    if(data.rates.kse100){
+      document.getElementById('kse-rate').innerText = Number(data.rates.kse100.value).toLocaleString();
+      document.getElementById('kse-source').innerText = data.rates.kse100.stale ? 'Last saved value' : 'Auto · PSX';
+      document.getElementById('kse-change').innerText = data.rates.kse100.change_pct != null ? 'Change: ' + data.rates.kse100.change_pct + '%' : '';
+    } else {
+      document.getElementById('kse-rate').innerText = 'Unavailable';
+      document.getElementById('kse-source').innerText = 'Could not connect to PSX';
+    }
+    if(data.rates.delivery_tcs) document.getElementById('d-tcs').innerText = 'Rs. ' + data.rates.delivery_tcs.value;
+    if(data.rates.delivery_leopards) document.getElementById('d-leo').innerText = 'Rs. ' + data.rates.delivery_leopards.value;
+    if(data.rates.delivery_postex) document.getElementById('d-postex').innerText = 'Rs. ' + data.rates.delivery_postex.value;
+  }catch(e){ console.log(e); }
+}
+loadRates();
+loadBusinesses();
+setInterval(loadRates, 120000);
+
+</script>
+<script>
+/* ---------- single-file view router ---------- */
+function showView(name) {
+  ['login','app','admin'].forEach(v => {
+    document.getElementById('view-' + v).style.display = v === name ? '' : 'none';
+  });
+  if (name === 'app' && window.startApp) startApp();
+  if (name === 'admin' && window.startAdmin) startAdmin();
+  window.scrollTo(0, 0);
+}
+async function boot() {
+  try {
+    const d = await api('/api/auth/me');
+    if (d.user) {
+      document.getElementById('av').textContent = (d.user.name || '?').slice(0, 1).toUpperCase();
+      document.getElementById('menuName').textContent = d.user.name || 'User';
+      document.getElementById('menuEmail').textContent = d.user.email || '';
+      document.getElementById('heroName').textContent = (d.user.name || 'friend').split(' ')[0];
+      document.getElementById('pName').value = d.user.name || '';
+    }
+    const link = document.getElementById('adminLink');
+    if (link && d.user && d.user.role === 'admin') link.style.display = '';
+    if (location.pathname === '/admin' && d.user && d.user.role === 'admin') showView('admin');
+    else showView('app');
+  } catch (e) {
+    showView('login');
+  }
+}
+boot();
+</script>
+</body></html>
